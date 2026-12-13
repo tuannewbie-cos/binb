@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ — BinB</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('binb-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/avatar-menu.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Thanh bên"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="app-topbar"></header>
+
+      <main class="app-content">
+        <div class="profile-wrap">
+          <!-- Avatar & Identity Card -->
+          <section class="profile-panel" aria-label="Ảnh đại diện và định danh">
+            <div class="profile-hero">
+              <div id="profile-avatar-frame" class="profile-avatar-frame"></div>
+
+              <div class="profile-identity">
+                <div class="profile-name-row">
+                  <h2 id="profile-display-name" class="profile-name"></h2>
+                  <span id="profile-tlu-tag" class="profile-tlu-tag" hidden>Sinh viên TLU</span>
+                </div>
+
+                <div class="profile-meta">
+                  <span id="profile-email-text"></span>
+                  <span class="profile-meta-sep" aria-hidden="true">·</span>
+                  <span id="profile-joined-text" class="ux-tabular"></span>
+                </div>
+
+                <div class="profile-avatar-actions">
+                  <input
+                    id="avatar-file-input"
+                    type="file"
+                    accept="image/*"
+                    class="profile-file-input"
+                  >
+                  <button type="button" id="avatar-upload-btn" class="btn btn-secondary btn-sm">Tải ảnh lên</button>
+                  <button type="button" id="avatar-remove-btn" class="btn btn-ghost btn-sm" hidden>Xóa ảnh</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Compact 3-Number Personal Stats -->
+          <section class="profile-stats" aria-label="Thống kê cá nhân">
+            <div class="profile-stat">
+              <span id="pstat-projects" class="profile-stat-val">0</span>
+              <span class="profile-stat-lbl">Dự án tham gia</span>
+            </div>
+            <div class="profile-stat">
+              <span id="pstat-inprogress" class="profile-stat-val">0</span>
+              <span class="profile-stat-lbl">Việc đang làm</span>
+            </div>
+            <div class="profile-stat">
+              <span id="pstat-done" class="profile-stat-val">0</span>
+              <span class="profile-stat-lbl">Việc đã hoàn thành</span>
+            </div>
+          </section>
+
+          <!-- Edit Profile Form -->
+          <section class="profile-panel" aria-labelledby="profile-form-heading">
+            <h3 id="profile-form-heading" class="profile-section-title">Thông tin cá nhân</h3>
+
+            <form id="profile-form" class="profile-form" novalidate>
+              <div class="field">
+                <label class="field-label" for="prof-email">Email</label>
+                <input
+                  id="prof-email"
+                  type="email"
+                  class="input profile-input-readonly"
+                  readonly
+                >
+              </div>
+
+              <div class="profile-form-row">
+                <div class="field">
+                  <label class="field-label" for="prof-name">Họ và tên</label>
+                  <input
+                    id="prof-name"
+                    name="displayName"
+                    type="text"
+                    class="input"
+                    maxlength="80"
+                    required
+                  >
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="prof-role">Vai trò chuyên môn</label>
+                  <select id="prof-role" name="role" class="select profile-select">
+                    <option value="Thành viên">Thành viên</option>
+                    <option value="Trưởng nhóm">Trưởng nhóm</option>
+                    <option value="Frontend">Frontend</option>
+                    <option value="Backend">Backend</option>
+                    <option value="Thiết kế">Thiết kế</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="prof-bio">Tiểu sử ngắn</label>
+                <input
+                  id="prof-bio"
+                  name="bio"
+                  type="text"
+                  class="input"
+                  maxlength="120"
+                  placeholder="Một dòng ngắn về vai trò hoặc định hướng của bạn"
+                >
+              </div>
+
+              <div id="prof-error" class="profile-form-error" role="alert" hidden></div>
+
+              <div class="profile-form-foot">
+                <button type="submit" id="prof-save-btn" class="btn btn-primary btn-sm">Lưu thay đổi</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Quick Theme & Sign Out -->
+          <section class="profile-actions-bar" aria-label="Tùy chọn tài khoản">
+            <div class="profile-actions-group">
+              <button type="button" id="prof-theme-btn" class="btn btn-secondary btn-sm">
+                <span>Giao diện Sáng / Tối</span>
+                <span id="prof-theme-state" class="profile-theme-state"></span>
+              </button>
+            </div>
+
+            <button type="button" id="prof-logout-btn" class="btn btn-danger btn-sm">Đăng xuất</button>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

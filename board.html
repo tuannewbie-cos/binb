@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Kanban — BinB</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('binb-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/avatar-menu.css">
+  <link rel="stylesheet" href="css/board.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Thanh bên"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="app-topbar"></header>
+
+      <main class="app-content board-content">
+        <!-- Missing / Not Found Project State -->
+        <section id="board-error" class="board-error" hidden>
+          <div class="board-error-title" id="board-error-title">Không tìm thấy dự án</div>
+          <p class="board-error-sub" id="board-error-sub">Dự án không tồn tại hoặc bạn chưa có quyền truy cập.</p>
+          <a class="btn btn-primary btn-sm" href="projects.html">Quay lại danh sách dự án</a>
+        </section>
+
+        <!-- Active Board Workspace -->
+        <div id="board-wrap" class="board-wrap" hidden>
+          <div class="board-bar">
+            <div class="board-bar-left">
+              <h2 id="board-project-name" class="board-name"></h2>
+              <div id="board-members" class="board-members" aria-label="Thành viên dự án"></div>
+            </div>
+
+            <div class="board-bar-right">
+              <div class="board-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input
+                  id="board-search-input"
+                  type="search"
+                  class="input"
+                  placeholder="Tìm theo tiêu đề..."
+                  aria-label="Tìm công việc theo tiêu đề"
+                >
+              </div>
+
+              <select id="board-priority-filter" class="select board-filter" aria-label="Lọc mức độ ưu tiên">
+                <option value="all">Ưu tiên: Tất cả</option>
+                <option value="high">Cao</option>
+                <option value="medium">Trung bình</option>
+                <option value="low">Thấp</option>
+              </select>
+
+              <button type="button" id="invite-open-btn" class="btn btn-secondary btn-sm">Mời thành viên</button>
+              <a id="add-task-main-btn" class="btn btn-primary btn-sm" href="task-form.html">+ Thêm công việc</a>
+            </div>
+          </div>
+
+          <section class="kanban-grid" id="kanban-grid" aria-label="Bảng Kanban 3 cột">
+            <!-- Column 1: To Do -->
+            <div class="kanban-col" data-status="todo">
+              <div class="kanban-col-head">
+                <span class="kanban-col-title">
+                  <span class="status-dot"></span>
+                  <span>To Do</span>
+                </span>
+                <span class="kanban-col-count" data-col-count="todo">0</span>
+              </div>
+              <div class="kanban-list" data-col-list="todo" aria-label="Cột To Do"></div>
+              <a class="kanban-add-btn" data-col-add="todo" href="task-form.html">+ Thêm thẻ</a>
+            </div>
+
+            <!-- Column 2: In Progress -->
+            <div class="kanban-col" data-status="inprogress">
+              <div class="kanban-col-head">
+                <span class="kanban-col-title">
+                  <span class="status-dot status-dot--warn"></span>
+                  <span>In Progress</span>
+                </span>
+                <span class="kanban-col-count" data-col-count="inprogress">0</span>
+              </div>
+              <div class="kanban-list" data-col-list="inprogress" aria-label="Cột In Progress"></div>
+              <a class="kanban-add-btn" data-col-add="inprogress" href="task-form.html">+ Thêm thẻ</a>
+            </div>
+
+            <!-- Column 3: Done -->
+            <div class="kanban-col" data-status="done">
+              <div class="kanban-col-head">
+                <span class="kanban-col-title">
+                  <span class="status-dot status-dot--mint"></span>
+                  <span>Done</span>
+                </span>
+                <span class="kanban-col-count" data-col-count="done">0</span>
+              </div>
+              <div class="kanban-list" data-col-list="done" aria-label="Cột Done"></div>
+              <a class="kanban-add-btn" data-col-add="done" href="task-form.html">+ Thêm thẻ</a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Mời thành viên -->
+  <div class="modal-backdrop" id="invite-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="invite-modal-title">
+      <div class="modal-header">
+        <h2 id="invite-modal-title" class="modal-title">Mời thành viên</h2>
+        <button type="button" class="btn btn-icon" data-close-modal="invite-modal" aria-label="Đóng">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="invite-form" novalidate>
+        <div class="modal-body">
+          <div class="field">
+            <label class="field-label" for="invite-email-input">Email thành viên mới</label>
+            <input
+              id="invite-email-input"
+              type="text"
+              class="input"
+              placeholder="sinhvien@e.tlu.edu.vn"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <span class="field-label">Thành viên hiện tại</span>
+            <div id="invite-current-list" class="invite-current-list"></div>
+          </div>
+
+          <div id="invite-modal-error" class="modal-error" role="alert" hidden></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal="invite-modal">Đóng</button>
+          <button type="submit" id="invite-submit-btn" class="btn btn-primary btn-sm">Thêm thành viên</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/board.js"></script>
+</body>
+</html>

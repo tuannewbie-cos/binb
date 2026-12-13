@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — BinB</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('binb-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <div class="auth-header-inner">
+      <div class="auth-header-left">
+        <a class="auth-back" href="index.html" aria-label="Quay lại trang chủ" title="Quay lại trang chủ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="m12 19-7-7 7-7"></path>
+          </svg>
+        </a>
+        <a class="brand" href="index.html" aria-label="BinB">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="2.5" width="3.5" height="11" rx="1" fill="currentColor"></rect>
+              <rect x="6.5" y="2.5" width="3.5" height="7.5" rx="1" fill="currentColor"></rect>
+              <rect x="11" y="2.5" width="3" height="9.5" rx="1" fill="currentColor" opacity="0.65"></rect>
+            </svg>
+          </span>
+          <span>BinB</span>
+        </a>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-icon"
+        data-theme-toggle
+        aria-label="Chuyển giao diện sáng tối"
+        aria-pressed="false"
+      >
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="login-heading">
+      <div class="auth-head">
+        <h1 id="login-heading" class="auth-title">Đăng nhập</h1>
+        <button type="button" id="auth-reset-btn" class="auth-reset-btn" hidden>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          <span>Chọn lại</span>
+        </button>
+      </div>
+
+      <div class="u402" id="u402-root">
+        <div class="u402-st" role="group" aria-label="Phương thức đăng nhập">
+          <!-- 1. Email -->
+          <button
+            type="button"
+            class="u402-b u402-b--email"
+            data-provider="email"
+            data-label="Đăng nhập bằng Email"
+          >
+            <span class="u402-ic" aria-hidden="true">
+              <svg class="u402-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span class="u402-spin"></span>
+              <svg class="u402-chk" viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7"></path>
+              </svg>
+            </span>
+            <span class="u402-lb">Đăng nhập bằng Email</span>
+          </button>
+
+          <!-- 2. Facebook -->
+          <button
+            type="button"
+            class="u402-b u402-b--fb"
+            data-provider="facebook"
+            data-label="Đăng nhập bằng Facebook"
+          >
+            <span class="u402-ic" aria-hidden="true">
+              <svg class="u402-glyph" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.5 21v-7.5h2.55l.38-2.95H13.5V8.67c0-.85.24-1.44 1.46-1.44h1.56V4.59c-.27-.04-1.2-.12-2.28-.12-2.26 0-3.8 1.38-3.8 3.9v2.18H7.9v2.95h2.54V21h3.06Z"></path>
+              </svg>
+              <span class="u402-spin"></span>
+              <svg class="u402-chk" viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7"></path>
+              </svg>
+            </span>
+            <span class="u402-lb">Đăng nhập bằng Facebook</span>
+          </button>
+
+          <!-- 3. Mail Trường Thủy Lợi -->
+          <button
+            type="button"
+            class="u402-b u402-b--tlu"
+            data-provider="tlu"
+            data-label="Mail Trường Thủy Lợi (@tlu.edu.vn)"
+          >
+            <span class="u402-ic" aria-hidden="true">
+              <svg class="u402-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z"></path>
+                <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+              </svg>
+              <span class="u402-spin"></span>
+              <svg class="u402-chk" viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7"></path>
+              </svg>
+            </span>
+            <span class="u402-lb">Mail Trường Thủy Lợi (@tlu.edu.vn)</span>
+          </button>
+        </div>
+
+        <!-- Inline Form Drawer (Email & TLU Mail) -->
+        <div class="u402-drawer" id="u402-drawer" aria-hidden="true">
+          <div class="u402-drawer-inner">
+            <form class="auth-form" id="auth-form" novalidate>
+              <div class="field">
+                <label class="field-label" for="auth-email" id="auth-email-label">Email</label>
+                <input
+                  id="auth-email"
+                  name="email"
+                  type="email"
+                  class="input"
+                  autocomplete="email"
+                  placeholder="ten@example.com"
+                  required
+                >
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="auth-password">Mật khẩu</label>
+                <input
+                  id="auth-password"
+                  name="password"
+                  type="password"
+                  class="input"
+                  autocomplete="current-password"
+                  placeholder="••••••••"
+                  minlength="6"
+                  required
+                >
+              </div>
+
+              <div class="auth-form-actions">
+                <button type="submit" id="auth-submit-btn" class="btn btn-primary">Tiếp tục</button>
+
+                <div id="tlu-google-wrap" hidden>
+                  <div class="auth-divider"><span>hoặc</span></div>
+                  <button type="button" id="tlu-google-btn" class="btn btn-secondary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M21.35 11.1h-9.18v2.98h5.27c-.23 1.48-1.74 4.35-5.27 4.35-3.17 0-5.76-2.62-5.76-5.85s2.59-5.85 5.76-5.85c1.81 0 3.02.77 3.71 1.43l2.53-2.44C16.79 4.2 14.69 3.3 12.17 3.3 7.21 3.3 3.2 7.31 3.2 12.28s4.01 8.98 8.97 8.98c5.18 0 8.62-3.64 8.62-8.77 0-.59-.06-1.04-.14-1.39Z"></path>
+                    </svg>
+                    <span>Tiếp tục với Google (@tlu.edu.vn)</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="auth-alert" class="auth-alert" role="alert" hidden></div>
+      </div>
+
+      <p class="auth-switch">Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
+    </section>
+  </main>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

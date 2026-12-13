@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết công việc — BinB</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('binb-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/avatar-menu.css">
+  <link rel="stylesheet" href="css/task-detail.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Thanh bên"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="app-topbar"></header>
+
+      <main class="app-content">
+        <!-- Missing / Not Found State -->
+        <section id="detail-error" class="detail-error" hidden>
+          <div class="detail-error-title" id="detail-error-title">Không tìm thấy công việc</div>
+          <p class="detail-error-sub" id="detail-error-sub">Công việc không tồn tại hoặc đã bị xóa.</p>
+          <a id="detail-error-back" class="btn btn-primary btn-sm" href="projects.html">Quay lại</a>
+        </section>
+
+        <!-- Active Task Detail Workspace -->
+        <div id="detail-wrap" class="detail-wrap" hidden>
+          <div class="detail-crumb">
+            <a id="detail-back-link" class="detail-back-link" href="projects.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"></path>
+                <path d="m12 19-7-7 7-7"></path>
+              </svg>
+              <span>Quay lại bảng</span>
+            </a>
+          </div>
+
+          <div class="detail-grid">
+            <!-- Left Column (65%): Title, Description, Checklist, Comments -->
+            <div class="detail-main">
+              <section class="detail-panel" aria-labelledby="detail-title">
+                <h2 id="detail-title" class="detail-title"></h2>
+                <p id="detail-desc" class="detail-desc"></p>
+              </section>
+
+              <section class="detail-panel" aria-labelledby="checklist-heading">
+                <div class="detail-section-head">
+                  <h3 id="checklist-heading" class="detail-section-title">Checklist</h3>
+                  <span id="checklist-meta" class="detail-section-meta">0/0 · 0%</span>
+                </div>
+
+                <div class="checklist-progress" aria-hidden="true">
+                  <div id="checklist-progress-bar" class="checklist-progress-bar"></div>
+                </div>
+
+                <div id="checklist-items" class="checklist-items"></div>
+
+                <form id="checklist-add-form" class="checklist-add-form" novalidate>
+                  <input
+                    id="checklist-input"
+                    type="text"
+                    class="input"
+                    placeholder="Thêm mục công việc con..."
+                    maxlength="160"
+                    aria-label="Thêm mục checklist mới"
+                  >
+                  <button type="submit" id="checklist-add-btn" class="btn btn-secondary btn-sm">Thêm</button>
+                </form>
+              </section>
+
+              <section class="detail-panel" aria-labelledby="comments-heading">
+                <div class="detail-section-head">
+                  <h3 id="comments-heading" class="detail-section-title">Bình luận</h3>
+                  <span id="comments-count" class="detail-section-meta">0</span>
+                </div>
+
+                <div id="comments-list" class="comments-list"></div>
+
+                <form id="comment-form" class="comment-form" novalidate>
+                  <textarea
+                    id="comment-input"
+                    class="textarea"
+                    rows="1"
+                    placeholder="Viết bình luận..."
+                    maxlength="1000"
+                    aria-label="Nội dung bình luận"
+                  ></textarea>
+                  <button type="submit" id="comment-submit-btn" class="btn btn-primary btn-sm">Gửi</button>
+                </form>
+              </section>
+            </div>
+
+            <!-- Right Column (35%): Properties & Actions -->
+            <aside class="detail-side">
+              <section class="detail-panel" aria-label="Thuộc tính công việc">
+                <div class="prop-list">
+                  <div class="prop-item">
+                    <label class="prop-label" for="detail-status">Trạng thái</label>
+                    <select id="detail-status" class="select prop-select">
+                      <option value="todo">To Do</option>
+                      <option value="inprogress">In Progress</option>
+                      <option value="done">Done</option>
+                    </select>
+                  </div>
+
+                  <div class="prop-item">
+                    <span class="prop-label">Mức ưu tiên</span>
+                    <div id="detail-priority" class="prop-value"></div>
+                  </div>
+
+                  <div class="prop-item">
+                    <span class="prop-label">Người phụ trách</span>
+                    <div id="detail-assignee" class="prop-value"></div>
+                  </div>
+
+                  <div class="prop-item">
+                    <span class="prop-label">Hạn chót</span>
+                    <div id="detail-due" class="prop-value ux-tabular"></div>
+                  </div>
+                </div>
+
+                <div class="prop-actions">
+                  <a id="detail-edit-btn" class="btn btn-secondary" href="task-form.html">Chỉnh sửa</a>
+                  <button type="button" id="detail-delete-btn" class="btn btn-danger">Xóa công việc</button>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Xác nhận xóa công việc -->
+  <div class="modal-backdrop" id="delete-task-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="delete-task-title">
+      <div class="modal-header">
+        <h2 id="delete-task-title" class="modal-title">Xóa công việc</h2>
+        <button type="button" class="btn btn-icon" data-close-modal="delete-task-modal" aria-label="Đóng">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="confirm-text">Xóa vĩnh viễn công việc <strong id="delete-task-name"></strong> cùng các bình luận liên quan?</p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="delete-task-modal">Hủy</button>
+        <button type="button" id="confirm-delete-task-btn" class="btn btn-danger btn-sm">Xóa công việc</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/task-detail.js"></script>
+</body>
+</html>

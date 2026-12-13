@@ -1,0 +1,90 @@
+/* ==========================================================================
+   BinB Design Tokens — Light & Dark Monochrome High-Contrast
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --ux-page: #F4F2EE;
+  --ux-surface: #FFFFFF;
+  --ux-surface-2: #ECE9E2;
+  --ux-surface-3: #E2DFD7;
+
+  /* Ink / Typography */
+  --ux-ink: #16151B;
+  --ux-ink-2: #55535D;
+  --ux-ink-3: #86838F;
+
+  /* Hairline Borders */
+  --ux-line: rgba(22, 21, 27, 0.12);
+  --ux-line-2: rgba(22, 21, 27, 0.24);
+
+  /* High-Contrast Monochrome Accent */
+  --ux-accent: #16151B;
+  --ux-accent-ink: #FFFFFF;
+  --ux-accent-hover: #2A2933;
+
+  /* Restrained Semantic Status */
+  --ux-mint: #157A54;
+  --ux-warn: #A66314;
+  --ux-danger: #B92B27;
+
+  /* Subtle Surface Overlays */
+  --ux-backdrop: rgba(22, 21, 27, 0.36);
+  --ux-shadow-sm: 0 1px 2px rgba(22, 21, 27, 0.04);
+  --ux-shadow-md: 0 8px 24px rgba(22, 21, 27, 0.08);
+
+  /* Typography */
+  --ux-font-sans: "Inter", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ux-font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  --ux-tracking: -0.015em;
+
+  /* Motion */
+  --ux-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ux-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* Radii & Layout Dimensions */
+  --ux-radius-xs: 6px;
+  --ux-radius-sm: 8px;
+  --ux-radius-md: 12px;
+  --ux-radius-lg: 16px;
+  --ux-radius-pill: 9999px;
+  --ux-sidebar-w: 252px;
+  --ux-topbar-h: 56px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --ux-page: #07080D;
+  --ux-surface: #13141C;
+  --ux-surface-2: #1A1C26;
+  --ux-surface-3: #232634;
+
+  /* Ink / Typography */
+  --ux-ink: #F4F0E8;
+  --ux-ink-2: #A4A6B4;
+  --ux-ink-3: #6E7182;
+
+  /* Hairline Borders */
+  --ux-line: rgba(244, 240, 232, 0.12);
+  --ux-line-2: rgba(244, 240, 232, 0.24);
+
+  /* High-Contrast Monochrome Accent */
+  --ux-accent: #F4F0E8;
+  --ux-accent-ink: #07080D;
+  --ux-accent-hover: #E2DDD3;
+
+  /* Restrained Semantic Status */
+  --ux-mint: #3DD598;
+  --ux-warn: #EAB354;
+  --ux-danger: #F26D6D;
+
+  /* Subtle Surface Overlays */
+  --ux-backdrop: rgba(0, 0, 0, 0.64);
+  --ux-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --ux-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.44);
+}

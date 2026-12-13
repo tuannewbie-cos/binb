@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký — BinB</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('binb-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <div class="auth-header-inner">
+      <div class="auth-header-left">
+        <a class="auth-back" href="index.html" aria-label="Quay lại trang chủ" title="Quay lại trang chủ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="m12 19-7-7 7-7"></path>
+          </svg>
+        </a>
+        <a class="brand" href="index.html" aria-label="BinB">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="2.5" width="3.5" height="11" rx="1" fill="currentColor"></rect>
+              <rect x="6.5" y="2.5" width="3.5" height="7.5" rx="1" fill="currentColor"></rect>
+              <rect x="11" y="2.5" width="3" height="9.5" rx="1" fill="currentColor" opacity="0.65"></rect>
+            </svg>
+          </span>
+          <span>BinB</span>
+        </a>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-icon"
+        data-theme-toggle
+        aria-label="Chuyển giao diện sáng tối"
+        aria-pressed="false"
+      >
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="register-heading">
+      <div class="auth-head">
+        <h1 id="register-heading" class="auth-title">Đăng ký</h1>
+      </div>
+
+      <form class="auth-form" id="register-form" novalidate>
+        <!-- 1. Họ và tên -->
+        <div class="field">
+          <label class="field-label" for="reg-name">Họ và tên</label>
+          <input
+            id="reg-name"
+            name="displayName"
+            type="text"
+            class="input"
+            autocomplete="name"
+            placeholder="Nguyễn Minh Tuấn"
+            required
+          >
+        </div>
+
+        <!-- 2. Email (tự gắn nhãn Sinh viên TLU nếu khớp đuôi @tlu.edu.vn / @e.tlu.edu.vn) -->
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="reg-email">Email</label>
+            <span id="tlu-badge" class="tlu-tag" hidden>Sinh viên TLU</span>
+          </div>
+          <input
+            id="reg-email"
+            name="email"
+            type="email"
+            class="input"
+            autocomplete="email"
+            placeholder="ten@example.com hoặc mssv@e.tlu.edu.vn"
+            required
+          >
+        </div>
+
+        <!-- 3. Vai trò trong nhóm -->
+        <div class="field">
+          <label class="field-label" for="reg-role">Vai trò trong nhóm</label>
+          <select id="reg-role" name="role" class="select auth-select">
+            <option value="Thành viên">Thành viên</option>
+            <option value="Trưởng nhóm">Trưởng nhóm</option>
+            <option value="Frontend">Frontend</option>
+            <option value="Backend">Backend</option>
+            <option value="Thiết kế">Thiết kế</option>
+          </select>
+        </div>
+
+        <!-- 4. Mật khẩu + Xác nhận mật khẩu -->
+        <div class="field">
+          <label class="field-label" for="reg-password">Mật khẩu</label>
+          <div class="input-wrap">
+            <input
+              id="reg-password"
+              name="password"
+              type="password"
+              class="input"
+              autocomplete="new-password"
+              placeholder="Ít nhất 6 ký tự"
+              minlength="6"
+              required
+            >
+            <button
+              type="button"
+              class="input-eye"
+              data-toggle-password="reg-password"
+              aria-label="Hiện mật khẩu"
+              aria-pressed="false"
+            >
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                <line x1="2" y1="2" x2="22" y2="22"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="reg-confirm">Xác nhận mật khẩu</label>
+          <div class="input-wrap">
+            <input
+              id="reg-confirm"
+              name="confirmPassword"
+              type="password"
+              class="input"
+              autocomplete="new-password"
+              placeholder="Nhập lại mật khẩu"
+              minlength="6"
+              required
+            >
+            <button
+              type="button"
+              class="input-eye"
+              data-toggle-password="reg-confirm"
+              aria-label="Hiện mật khẩu xác nhận"
+              aria-pressed="false"
+            >
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                <line x1="2" y1="2" x2="22" y2="22"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="reg-alert" class="auth-alert" role="alert" hidden></div>
+
+        <div class="auth-form-actions">
+          <button type="submit" id="reg-submit" class="btn btn-primary">
+            <span id="reg-spin" class="auth-submit-spin" hidden aria-hidden="true"></span>
+            <span id="reg-submit-label">Tạo tài khoản</span>
+          </button>
+        </div>
+      </form>
+
+      <p class="auth-switch">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+    </section>
+  </main>
+
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+/* ==========================================================================
+   BinB Projects Dashboard (projects.html)
+   - Minimal monochrome card grid on --ux-page canvas
+   - Hairline 1px borders, zero heavy drop shadows, zero clutter
+   ========================================================================== */
+
+.projects-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.projects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.projects-toolbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.projects-heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ux-ink);
+}
+
+.projects-count {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--ux-radius-xs);
+  border: 1px solid var(--ux-line);
+  background-color: var(--ux-surface);
+  color: var(--ux-ink-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+}
+
+.projects-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Project Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
+  gap: 14px;
+}
+
+.projects-grid[hidden] {
+  display: none;
+}
+
+/* Minimal Project Card */
+.project-card {
+  background-color: var(--ux-surface);
+  border: 1px solid var(--ux-line);
+  border-radius: var(--ux-radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: border-color 160ms var(--ux-ease);
+}
+
+.project-card:hover {
+  border-color: var(--ux-line-2);
+}
+
+.project-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.project-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-card-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+  color: var(--ux-ink);
+  word-break: break-word;
+}
+
+.project-owner-tag {
+  flex-shrink: 0;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid var(--ux-line);
+  background-color: var(--ux-page);
+  color: var(--ux-ink-2);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+
+.project-card-desc {
+  font-size: 0.8125rem;
+  line-height: 1.48;
+  color: var(--ux-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-card-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--ux-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-members {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ux-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-members svg {
+  width: 14px;
+  height: 14px;
+  color: var(--ux-ink-3);
+}
+
+.project-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-delete-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--ux-radius-sm);
+  border: 1px solid transparent;
+  color: var(--ux-ink-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 140ms var(--ux-ease),
+    border-color 140ms var(--ux-ease),
+    color 140ms var(--ux-ease);
+}
+
+.project-delete-btn:hover {
+  background-color: var(--ux-surface-2);
+  border-color: var(--ux-line);
+  color: var(--ux-danger);
+}
+
+.project-delete-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Empty State */
+.projects-empty {
+  border: 1px solid var(--ux-line);
+  border-radius: var(--ux-radius-md);
+  background-color: var(--ux-surface);
+  padding: 44px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.projects-empty[hidden] {
+  display: none;
+}
+
+.projects-empty-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ux-radius-sm);
+  border: 1px solid var(--ux-line);
+  background-color: var(--ux-page);
+  color: var(--ux-ink-2);
+  display: grid;
+  place-items: center;
+}
+
+.projects-empty-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ux-ink);
+}
+
+.projects-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Loading Skeleton */
+.projects-loading {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
+  gap: 14px;
+}
+
+.projects-loading[hidden] {
+  display: none;
+}
+
+.project-skeleton {
+  height: 146px;
+  border-radius: var(--ux-radius-md);
+  border: 1px solid var(--ux-line);
+  background-color: var(--ux-surface);
+  opacity: 0.65;
+}
+
+/* Modal Form Error */
+.modal-error {
+  font-size: 0.8125rem;
+  color: var(--ux-danger);
+}
+
+.modal-error[hidden] {
+  display: none;
+}
+
+.confirm-text {
+  font-size: 0.875rem;
+  color: var(--ux-ink-2);
+  line-height: 1.5;
+}
+
+.confirm-text strong {
+  color: var(--ux-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .projects-grid,
+  .projects-loading {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Công việc — BinB</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('binb-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/avatar-menu.css">
+  <link rel="stylesheet" href="css/task-form.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Thanh bên"></aside>
+
+    <div class="app-main">
+      <header class="app-topbar" id="app-topbar"></header>
+
+      <main class="app-content">
+        <!-- Missing / Not Found State -->
+        <section id="form-error-state" class="task-form-error-state" hidden>
+          <div id="form-error-title" class="task-form-error-title">Không tìm thấy dự án</div>
+          <p id="form-error-sub" class="task-form-error-sub">Vui lòng chọn dự án hợp lệ để tiếp tục.</p>
+          <a id="form-error-back" class="btn btn-primary btn-sm" href="projects.html">Quay lại dự án</a>
+        </section>
+
+        <!-- Active Form -->
+        <div id="task-form-wrap" class="task-form-wrap" hidden>
+          <div class="task-form-crumb">
+            <a id="task-form-back" class="task-form-back" href="projects.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"></path>
+                <path d="m12 19-7-7 7-7"></path>
+              </svg>
+              <span id="task-form-back-label">Quay lại bảng</span>
+            </a>
+
+            <span id="task-form-project-pill" class="task-form-project-pill"></span>
+          </div>
+
+          <section class="task-form-card" aria-labelledby="task-form-heading">
+            <h2 id="task-form-heading" class="task-form-heading">Tạo công việc mới</h2>
+
+            <form id="task-form" class="task-form" novalidate>
+              <!-- 1. Tiêu đề công việc -->
+              <div class="field">
+                <label class="field-label" for="task-title">Tiêu đề công việc</label>
+                <input
+                  id="task-title"
+                  name="title"
+                  type="text"
+                  class="input"
+                  placeholder="Ví dụ: Hoàn thiện API đồng bộ bảng"
+                  maxlength="160"
+                  required
+                >
+              </div>
+
+              <!-- 2. Mô tả chi tiết -->
+              <div class="field">
+                <label class="field-label" for="task-desc">Mô tả chi tiết</label>
+                <textarea
+                  id="task-desc"
+                  name="description"
+                  class="textarea task-form-textarea"
+                  placeholder="Phạm vi, yêu cầu đầu ra hoặc ghi chú liên quan..."
+                  maxlength="2000"
+                ></textarea>
+              </div>
+
+              <!-- 3 & 4. Cột trạng thái + Mức độ ưu tiên -->
+              <div class="task-form-row">
+                <div class="field">
+                  <label class="field-label" for="task-status">Cột trạng thái</label>
+                  <select id="task-status" name="status" class="select task-form-select">
+                    <option value="todo">To Do</option>
+                    <option value="inprogress">In Progress</option>
+                    <option value="done">Done</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="task-priority">Mức độ ưu tiên</label>
+                  <select id="task-priority" name="priority" class="select task-form-select">
+                    <option value="low">Thấp</option>
+                    <option value="medium" selected>Trung bình</option>
+                    <option value="high">Cao</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 5 & 6. Người phụ trách + Hạn chót -->
+              <div class="task-form-row">
+                <div class="field">
+                  <label class="field-label" for="task-assignee">Người phụ trách</label>
+                  <select id="task-assignee" name="assigneeEmail" class="select task-form-select">
+                    <option value="">Chưa phân công</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="task-due">Hạn chót</label>
+                  <input id="task-due" name="dueDate" type="date" class="input ux-tabular">
+                </div>
+              </div>
+
+              <div id="task-form-alert" class="task-form-alert" role="alert" hidden></div>
+
+              <div class="task-form-footer">
+                <a id="task-cancel-btn" class="btn btn-secondary" href="projects.html">Hủy</a>
+                <button type="submit" id="task-submit-btn" class="btn btn-primary">Tạo công việc</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/task-form.js"></script>
+</body>
+</html>

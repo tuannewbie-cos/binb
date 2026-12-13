@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BinB</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('binb-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="landing-page">
+  <header class="landing-header">
+    <div class="landing-header-inner">
+      <a class="brand" href="index.html" aria-label="BinB">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2.5" width="3.5" height="11" rx="1" fill="currentColor"></rect>
+            <rect x="6.5" y="2.5" width="3.5" height="7.5" rx="1" fill="currentColor"></rect>
+            <rect x="11" y="2.5" width="3" height="9.5" rx="1" fill="currentColor" opacity="0.65"></rect>
+          </svg>
+        </span>
+        <span>BinB</span>
+      </a>
+
+      <nav class="landing-nav" aria-label="Điều hướng chính">
+        <button
+          type="button"
+          class="btn btn-icon"
+          data-theme-toggle
+          aria-label="Chuyển giao diện sáng tối"
+          aria-pressed="false"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <div id="header-guest-actions" class="landing-auth-group">
+          <a class="btn btn-ghost btn-sm" href="login.html">Đăng nhập</a>
+          <a class="btn btn-primary btn-sm" href="register.html">Đăng ký</a>
+        </div>
+
+        <div id="header-authed-actions" class="landing-auth-group" hidden>
+          <a class="btn btn-primary btn-sm" href="projects.html">Vào dự án</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="landing-main">
+    <section class="landing-hero">
+      <h1 class="landing-headline">Quản lý dự án gọn, rõ, nhanh.</h1>
+
+      <div id="hero-guest-actions" class="landing-actions">
+        <a class="btn btn-primary btn-lg" href="register.html">Bắt đầu ngay</a>
+        <a class="btn btn-secondary btn-lg" href="login.html">Mở không gian làm việc</a>
+      </div>
+
+      <div id="hero-authed-actions" class="landing-actions" hidden>
+        <a class="btn btn-primary btn-lg" href="projects.html">Vào dự án</a>
+      </div>
+    </section>
+
+    <section class="preview-frame" aria-label="Xem trước bảng Kanban">
+      <aside class="preview-sidebar" aria-hidden="true">
+        <div class="preview-sidebar-head">
+          <span>Không gian</span>
+        </div>
+        <div class="preview-sidebar-list">
+          <div class="preview-sidebar-item is-active">
+            <span>Product Core</span>
+            <span class="preview-sidebar-count">7</span>
+          </div>
+          <div class="preview-sidebar-item">
+            <span>Mobile Release</span>
+            <span class="preview-sidebar-count">4</span>
+          </div>
+          <div class="preview-sidebar-item">
+            <span>Design System</span>
+            <span class="preview-sidebar-count">5</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="preview-board-pane">
+        <div class="preview-topbar">
+          <div class="preview-board-title">
+            <span class="preview-board-crumb">BinB /</span>
+            <span>Product Core</span>
+          </div>
+          <div class="preview-avatars" aria-hidden="true">
+            <span class="preview-avatar">MT</span>
+            <span class="preview-avatar">AN</span>
+            <span class="preview-avatar">KH</span>
+          </div>
+        </div>
+
+        <div class="preview-columns">
+          <div class="preview-col">
+            <div class="preview-col-head">
+              <span class="preview-col-title">
+                <span class="status-dot"></span>
+                <span>To Do</span>
+              </span>
+              <span class="preview-col-count">3</span>
+            </div>
+            <article class="preview-card">
+              <div class="preview-card-title">Chuẩn hóa bộ token giao diện</div>
+              <div class="preview-card-meta">
+                <span class="preview-card-id">BB-104</span>
+                <span class="preview-tag">Design</span>
+              </div>
+            </article>
+            <article class="preview-card">
+              <div class="preview-card-title">Phân quyền thành viên dự án</div>
+              <div class="preview-card-meta">
+                <span class="preview-card-id">BB-107</span>
+                <span class="preview-tag">Auth</span>
+              </div>
+            </article>
+            <article class="preview-card">
+              <div class="preview-card-title">Phím tắt chuyển bảng nhanh</div>
+              <div class="preview-card-meta">
+                <span class="preview-card-id">BB-109</span>
+                <span class="preview-tag">UX</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="preview-col">
+            <div class="preview-col-head">
+              <span class="preview-col-title">
+                <span class="status-dot status-dot--warn"></span>
+                <span>In Progress</span>
+              </span>
+              <span class="preview-col-count">2</span>
+            </div>
+            <article class="preview-card">
+              <div class="preview-card-title">Kéo thả thẻ giữa các cột</div>
+              <div class="preview-card-meta">
+                <span class="preview-card-id">BB-102</span>
+                <span class="preview-tag">Hôm nay</span>
+              </div>
+            </article>
+            <article class="preview-card">
+              <div class="preview-card-title">Đồng bộ trạng thái Firestore</div>
+              <div class="preview-card-meta">
+                <span class="preview-card-id">BB-105</span>
+                <span class="preview-tag">Sync</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="preview-col">
+            <div class="preview-col-head">
+              <span class="preview-col-title">
+                <span class="status-dot status-dot--mint"></span>
+                <span>Done</span>
+              </span>
+              <span class="preview-col-count">2</span>
+            </div>
+            <article class="preview-card">
+              <div class="preview-card-title">Khung bố cục workspace</div>
+              <div class="preview-card-meta">
+                <span class="preview-card-id">BB-098</span>
+                <span class="preview-tag">Core</span>
+              </div>
+            </article>
+            <article class="preview-card">
+              <div class="preview-card-title">Chế độ sáng tối không chớp</div>
+              <div class="preview-card-meta">
+                <span class="preview-card-id">BB-101</span>
+                <span class="preview-tag">Theme</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/landing.js"></script>
+</body>
+</html>
